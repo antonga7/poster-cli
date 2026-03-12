@@ -63,7 +63,9 @@ func buildParams(title, year, typ, id string) url.Values {
 	}
 
 	if title == "" {
-		log.Fatal("You must specify -t or -id")
+		log.Fatal("You must specify -t(title) with optional parameters -y(year), -type(series, movie, episode)" +
+			" or -id " +
+			"and -key(and the key, if it was not imported earlier into the environment)")
 	}
 
 	params.Set("t", title)
